@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiered Teams approvals with budget checks | Valber Subtil</title>
+<meta name="description" content="A flow that checks the budget on its own and routes each request to the right approvers.">
+<link rel="canonical" href="https://valberars.github.io/projects/power-automate-approvals.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiered Teams approvals with budget checks | Valber Subtil">
+<meta property="og:description" content="A flow that checks the budget on its own and routes each request to the right approvers.">
+<meta property="og:url" content="https://valberars.github.io/projects/power-automate-approvals.html">
+<meta property="og:image" content="https://valberars.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../">Valber Subtil</a>
+<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
+<main id="main">
+<section class="phead"><div class="wrap"><p class="area">Power Automate</p><h1>Tiered Teams approvals with budget checks</h1><p class="lead">A flow that checks the budget on its own and routes each request to the right approvers.</p><ul class="tags"><li>Power Automate</li><li>Teams</li><li>Adaptive Cards</li><li>Dataverse</li><li>Power BI</li></ul></div></section>
+<div class="wrap"><dl class="facts row"><div><dt>3</dt><dd>approval tiers by amount</dd></div><div><dt>4/4</dt><dd>test scenarios ended as expected</dd></div><div><dt>1</dt><dd>rejection ends the chain</dd></div></dl>
+<div class="story"><section><h2>The problem</h2><p>Approvals by email have no consistent rules: small requests wait for senior approvers, large ones skip them, and nobody checks the budget at that moment.</p></section>
+<section><h2>What I built</h2><ul><li>The flow repeats the budget check independently of the app and saves a snapshot on the request.</li><li>Sequential Teams cards: the cost center owner up to $5,000, the finance director up to $50,000, and the CFO above that or whenever the request is over budget.</li><li>Limits and approvers live in environment variables, so they change without editing the flow.</li><li>The first rejection ends the chain, and the requester is notified.</li></ul></section></div>
+<section class="gallery"><h2>On screen</h2><figure><a href="../img/06-02.webp" aria-label="Open full size: Run view: budget, commitments and actual spend read in parallel."><img src="../img/06-02.webp" width="1450" height="1321" alt="Run view: budget, commitments and actual spend read in parallel."></a><figcaption>Run view: budget, commitments and actual spend read in parallel.</figcaption></figure><figure><a href="../img/06-03.webp" aria-label="Open full size: Snapshot saved, approval chain, requester notified."><img src="../img/06-03.webp" width="1490" height="1321" alt="Snapshot saved, approval chain, requester notified." loading="lazy"></a><figcaption>Snapshot saved, approval chain, requester notified.</figcaption></figure><figure><a href="../img/06-05.webp" aria-label="Open full size: The approval card in Teams."><img src="../img/06-05.webp" width="740" height="1321" alt="The approval card in Teams." loading="lazy"></a><figcaption>The approval card in Teams.</figcaption></figure><figure><a href="../img/06-04.webp" aria-label="Open full size: An over-budget request stopped before reaching the CFO."><img src="../img/06-04.webp" width="1800" height="807" alt="An over-budget request stopped before reaching the CFO." loading="lazy"></a><figcaption>An over-budget request stopped before reaching the CFO.</figcaption></figure></section>
+<p class="note">Built on Microsoft sample databases. Names of people were blurred in the screenshots.</p></div>
+<a class="next" href="one-governed-number.html"><span class="wrap"><span>Next project</span><strong>One governed number, from data to Teams</strong></span></a>
+</main>
+<footer><p>Valber Subtil, Data Architect and Senior Power BI Architect</p>
+<p><a href="https://startbiai.com/">startbiai.com</a> <a href="https://github.com/ValberARS">GitHub</a></p></footer>
+</body>
+</html>

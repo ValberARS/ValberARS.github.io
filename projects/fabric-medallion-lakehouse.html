@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata-driven medallion lakehouse on Fabric | Valber Subtil</title>
+<meta name="description" content="75 tables and about 6 million rows, loaded by one generic pipeline and reconciled to the source.">
+<link rel="canonical" href="https://valberars.github.io/projects/fabric-medallion-lakehouse.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metadata-driven medallion lakehouse on Fabric | Valber Subtil">
+<meta property="og:description" content="75 tables and about 6 million rows, loaded by one generic pipeline and reconciled to the source.">
+<meta property="og:url" content="https://valberars.github.io/projects/fabric-medallion-lakehouse.html">
+<meta property="og:image" content="https://valberars.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../">Valber Subtil</a>
+<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
+<main id="main">
+<section class="phead"><div class="wrap"><p class="area">Data engineering</p><h1>Metadata-driven medallion lakehouse on Fabric</h1><p class="lead">75 tables and about 6 million rows, loaded by one generic pipeline and reconciled to the source.</p><ul class="tags"><li>Microsoft Fabric</li><li>Spark SQL</li><li>Python</li><li>SQL Server</li><li>On-premises gateway</li></ul></div></section>
+<div class="wrap"><dl class="facts row"><div><dt>75/75</dt><dd>Bronze tables equal to the source</dd></div><div><dt>0</dt><dd>orphan keys in Silver</dd></div><div><dt>123</dt><dd>metadata rows drive every load</dd></div></dl>
+<div class="story"><section><h2>The problem</h2><p>Two on-premises databases had to reach Microsoft Fabric without a hand-built pipeline per table, without write access to the source, and with proof that every layer still matches it.</p></section>
+<section><h2>What I built</h2><ul><li>One control table declares every target: source query, connection, keys, load wave and weight. A new source table is a new row, not a new pipeline.</li><li>A notebook runs each wave in parallel, heaviest tables first, and logs every load.</li><li>Silver and Gold are versioned Spark SQL files, one per entity. Gold is a Kimball star schema with stable hashed keys and unknown members.</li><li>Credential hashes and technical logs are catalogued but never loaded.</li></ul></section></div>
+<section class="gallery"><h2>On screen</h2><figure><a href="../img/02-02.webp" aria-label="Open full size: Architecture view generated from the versioned repository."><img src="../img/02-02.webp" width="1800" height="1034" alt="Architecture view generated from the versioned repository."></a><figcaption>Architecture view generated from the versioned repository.</figcaption></figure><figure><a href="../img/02-03.webp" aria-label="Open full size: One metadata table drives every load, wave by wave."><img src="../img/02-03.webp" width="1800" height="1313" alt="One metadata table drives every load, wave by wave." loading="lazy"></a><figcaption>One metadata table drives every load, wave by wave.</figcaption></figure><figure><a href="../img/02-04.webp" aria-label="Open full size: Every layer reconciled to the source with zero difference."><img src="../img/02-04.webp" width="1743" height="1321" alt="Every layer reconciled to the source with zero difference." loading="lazy"></a><figcaption>Every layer reconciled to the source with zero difference.</figcaption></figure><figure><a href="../img/02-05.webp" aria-label="Open full size: Source catalogue: 79 tables across seven domains."><img src="../img/02-05.webp" width="1760" height="1321" alt="Source catalogue: 79 tables across seven domains." loading="lazy"></a><figcaption>Source catalogue: 79 tables across seven domains.</figcaption></figure></section>
+<p class="note">Built on Microsoft sample databases. Names of people were blurred in the screenshots.</p></div>
+<a class="next" href="power-bi-tested-against-sql.html"><span class="wrap"><span>Next project</span><strong>Power BI semantic models tested against SQL</strong></span></a>
+</main>
+<footer><p>Valber Subtil, Data Architect and Senior Power BI Architect</p>
+<p><a href="https://startbiai.com/">startbiai.com</a> <a href="https://github.com/ValberARS">GitHub</a></p></footer>
+</body>
+</html>

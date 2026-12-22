@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI semantic models tested against SQL | Valber Subtil</title>
+<meta name="description" content="Three Direct Lake models and their reports, built as code and checked on every deploy.">
+<link rel="canonical" href="https://valberars.github.io/projects/power-bi-tested-against-sql.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Power BI semantic models tested against SQL | Valber Subtil">
+<meta property="og:description" content="Three Direct Lake models and their reports, built as code and checked on every deploy.">
+<meta property="og:url" content="https://valberars.github.io/projects/power-bi-tested-against-sql.html">
+<meta property="og:image" content="https://valberars.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../">Valber Subtil</a>
+<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
+<main id="main">
+<section class="phead"><div class="wrap"><p class="area">Power BI</p><h1>Power BI semantic models tested against SQL</h1><p class="lead">Three Direct Lake models and their reports, built as code and checked on every deploy.</p><ul class="tags"><li>Power BI</li><li>DAX</li><li>Direct Lake</li><li>TMDL</li><li>PBIR</li></ul></div></section>
+<div class="wrap"><dl class="facts row"><div><dt>81</dt><dd>DAX measures in 3 models</dd></div><div><dt>12/12</dt><dd>deploy gates passed</dd></div><div><dt>74/74</dt><dd>binding checks across reports, apps and flows</dd></div></dl>
+<div class="story"><section><h2>The problem</h2><p>A report loses trust when someone changes a measure and nobody notices it no longer matches the database. Here the check happens before each release.</p></section>
+<section><h2>What I built</h2><ul><li>Semantic models defined as code, with business names, descriptions, formats and hidden keys.</li><li>Generated reports with KPIs, a dynamic DAX message per page and actual vs previous year, compared like for like when the year is partial.</li><li>A deploy gate: every measure must evaluate, and DAX totals by year and territory must equal SQL on the Gold layer.</li></ul></section></div>
+<section class="gallery"><h2>On screen</h2><figure><a href="../img/04-02.webp" aria-label="Open full size: Sales overview: actual vs previous year, like for like."><img src="../img/04-02.webp" width="1800" height="1023" alt="Sales overview: actual vs previous year, like for like."></a><figcaption>Sales overview: actual vs previous year, like for like.</figcaption></figure><figure><a href="../img/04-03.webp" aria-label="Open full size: Budget vs actual by cost center and fiscal year."><img src="../img/04-03.webp" width="1800" height="1038" alt="Budget vs actual by cost center and fiscal year." loading="lazy"></a><figcaption>Budget vs actual by cost center and fiscal year.</figcaption></figure><figure><a href="../img/04-04.webp" aria-label="Open full size: Purchase requests and vendors on the same model."><img src="../img/04-04.webp" width="1800" height="1038" alt="Purchase requests and vendors on the same model." loading="lazy"></a><figcaption>Purchase requests and vendors on the same model.</figcaption></figure><figure><a href="../img/04-05.webp" aria-label="Open full size: Gold columns mapped to business names in each model."><img src="../img/04-05.webp" width="1760" height="1321" alt="Gold columns mapped to business names in each model." loading="lazy"></a><figcaption>Gold columns mapped to business names in each model.</figcaption></figure></section>
+<p class="note">Built on Microsoft sample databases. Names of people were blurred in the screenshots.</p></div>
+<a class="next" href="ibcs-month-end-close.html"><span class="wrap"><span>Next project</span><strong>IBCS month-end close pack in Power BI</strong></span></a>
+</main>
+<footer><p>Valber Subtil, Data Architect and Senior Power BI Architect</p>
+<p><a href="https://startbiai.com/">startbiai.com</a> <a href="https://github.com/ValberARS">GitHub</a></p></footer>
+</body>
+</html>
