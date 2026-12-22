@@ -93,6 +93,14 @@ CODE = {"01": PLATFORM, "02": PLATFORM + "/tree/main/framework", "03": PLATFORM 
         "06": PLATFORM + "/tree/main/power-platform/purchase-requests", "07": PLATFORM + "/tree/main/power-platform/sales-insights-agent",
         "08": GH + "power-bi-ibcs-month-end-close"}
 
+# second link, for projects that also have a standalone repository
+EXTRA = {"04": (GH + "power-bi-dax-equals-sql", "Use the DAX and SQL checker")}
+
+
+def extra(p):
+    return '<a class="link" href="%s">%s</a>' % EXTRA[p["n"]] if p["n"] in EXTRA else ""
+
+
 def img(p, k, eager=False, base="", alt=""):
     f = f"img/{p['n']}-{k}.webp"
     w, h = Image.open(ROOT / f).size
@@ -167,7 +175,7 @@ home = f"""<section class="hero"><div class="wrap">
 (ROOT / "projects").mkdir(exist_ok=True)
 for i, p in enumerate(P):
     nx = P[(i + 1) % len(P)]
-    body = f"""<section class="phead"><div class="wrap"><p class="area">{e(p['area'])}</p><h1>{e(p['title'])}</h1><p class="lead">{e(p['lead'])}</p>{tags(p)}<p class="cta"><a class="btn" href="{CODE[p['n']]}">See the code on GitHub</a></p></div></section>
+    body = f"""<section class="phead"><div class="wrap"><p class="area">{e(p['area'])}</p><h1>{e(p['title'])}</h1><p class="lead">{e(p['lead'])}</p>{tags(p)}<p class="cta"><a class="btn" href="{CODE[p['n']]}">See the code on GitHub</a>{extra(p)}</p></div></section>
 <div class="wrap"><dl class="facts row">{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in p['facts'])}</dl>
 <div class="story"><section><h2>The problem</h2><p>{e(p['problem'])}</p></section>
 <section><h2>What I built</h2><ul>{''.join(f'<li>{e(b)}</li>' for b in p['built'])}</ul></section></div>
