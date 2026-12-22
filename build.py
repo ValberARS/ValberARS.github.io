@@ -91,7 +91,7 @@ def img(p, k, eager=False, base="", alt=""):
     w, h = Image.open(ROOT / f).size
     return f'<img src="{base}{f}" width="{w}" height="{h}" alt="{e(alt)}"' + ("" if eager else ' loading="lazy"') + ">"
 
-def page(title, desc, body, path, base=""):
+def page(title, desc, body, path, base="", cls=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,7 +112,7 @@ def page(title, desc, body, path, base=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{base}assets/style.css">
 </head>
-<body>
+<body{cls and f' class="{cls}"'}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="{base or './'}">Valber Subtil</a>
 <nav aria-label="Main"><a href="{base or './'}#projects">Projects</a><a href="{base or './'}#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
@@ -134,23 +134,28 @@ def card(p, big=False):
 
 match = [("SQL Server", "the source"), ("Power BI", "the report"), ("Fabric App", "the sales app"), ("Copilot Studio", "the agent's query")]
 home = f"""<section class="hero"><div class="wrap">
-<div><h1>Power BI and Microsoft Fabric, built so every number matches</h1>
-<p class="lead">I am Valber Subtil, a data architect with a background in accounting. I design data platforms, semantic models, apps and AI agents that agree with each other and with the source.</p>
-<p class="cta"><a class="btn" href="#projects">See the projects</a><a class="link" href="https://startbiai.com/">Talk to me at Start BIAI</a></p></div>
-<figure class="match"><figcaption>2013 net sales in one project, read in four places</figcaption>
-<dl>{''.join(f'<div><dt>{a}<span>{b}</span></dt><dd>$43,622,479</dd></div>' for a, b in match)}</dl>
-<a href="projects/{P[0]['slug']}.html">See how it was built</a></figure>
+<div class="hi"><h1>Hi, I'm Valber.<br>I make sure your numbers match.</h1>
+<p class="lead">I came to data from accounting, so I don't trust a dashboard until it reconciles with the source. I design Power BI, Microsoft Fabric, Power Platform and AI solutions that all give the same answer.</p>
+<p class="cta"><a class="btn" href="#projects">See my projects</a><a class="link" href="https://startbiai.com/">Talk to me at Start BIAI</a></p></div>
+<img class="me" src="assets/valber.webp" width="1000" height="1381" alt="Valber Subtil, arms crossed, wearing a black T-shirt" fetchpriority="high">
 </div></section>
-<section id="projects" class="wrap projects"><h2>Recent projects</h2>
-<p class="intro">Working solutions built and tested on Microsoft sample databases or fictitious data, so everything here can be shown in full. No client data is used.</p>
+<section class="match"><div class="wrap"><h2>One sales figure, read in four places</h2>
+<dl>{''.join(f'<div><dd>$43,622,479</dd><dt>{a}<span>{b}</span></dt></div>' for a, b in match)}</dl>
+<p>2013 net sales in my end-to-end project. <a href="projects/{P[0]['slug']}.html">See how I built it</a></p></div></section>
+<section id="projects" class="wrap projects"><h2>What I have been building</h2>
+<p class="intro">Working solutions I built and tested on Microsoft sample databases or fictitious data, so everything here can be shown in full. No client data is used.</p>
 <div class="grid">{card(P[0], True)}{''.join(card(p) for p in P[1:])}</div></section>
 <section id="about" class="about"><div class="wrap"><div><h2>Accounting first, then data</h2>
-<p>I hold a degree in Accounting and an MBA in Digital Transformation and Leadership, and I have worked with Power BI since 2015. That is why I start from the business question and the reconciliation, then choose the technology.</p>
-<p>Today I work as an independent consultant at Start BIAI, across Power BI, Microsoft Fabric, Azure, Power Platform and AI agents. I have led more than 50 projects and cross-functional teams, including work as CTO and Head of Data.</p></div>
-<dl class="facts"><div><dt>2015</dt><dd>working with Power BI since</dd></div><div><dt>1,000+</dt><dd>professionals trained</dd></div><div><dt>100%</dt><dd>Job Success Score on Upwork, Top Rated Plus</dd></div></dl>
+<p>My degree is in Accounting, from Universidade de Caxias do Sul in the south of Brazil. It taught me to ask where a number comes from before asking how to chart it. I started with Power BI in 2015 and later added an MBA in Digital Transformation and Leadership.</p>
+<p>Teaching is a big part of my path: I have trained more than 1,000 professionals. I have also led more than 50 projects and cross-functional teams, including work as CTO and Head of Data.</p>
+<p>Today I am based in Florianópolis, Brazil, and work as an independent consultant at Start BIAI.</p></div>
+<div><h2>How I work</h2><ol class="how"><li><strong>Start from the business question.</strong> The technology comes after we agree on what the number means.</li>
+<li><strong>Reconcile before you see it.</strong> I compare each layer with the source and keep the evidence next to the code.</li>
+<li><strong>Define it once.</strong> Reports, apps, approvals and agents read the same measure, so nobody has to argue about which one is right.</li></ol>
+<p class="up">On Upwork I am Top Rated Plus with a 100% Job Success Score.</p></div>
 </div></section>"""
 (ROOT / "index.html").write_text(page("Valber Subtil, Power BI and Microsoft Fabric portfolio",
-    "Portfolio of Valber Subtil, data architect: Power BI, Microsoft Fabric, Power Platform and Copilot Studio projects where every number matches the source.", home, ""), encoding="utf-8", newline="\n")
+    "Portfolio of Valber Subtil, data architect: Power BI, Microsoft Fabric, Power Platform and Copilot Studio projects where every number matches the source.", home, "", cls="home"), encoding="utf-8", newline="\n")
 
 (ROOT / "projects").mkdir(exist_ok=True)
 for i, p in enumerate(P):
