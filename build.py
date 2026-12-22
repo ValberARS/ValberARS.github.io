@@ -86,6 +86,13 @@ P = [
   shots=[("02", "Run view: budget, commitments and actual spend read in parallel."), ("03", "Snapshot saved, approval chain, requester notified."), ("05", "The approval card in Teams."), ("04", "An over-budget request stopped before reaching the CFO.")], cover="04"),
 ]
 
+GH = "https://github.com/ValberARS/"
+PLATFORM = GH + "fabric-medallion-platform"
+CODE = {"01": PLATFORM, "02": PLATFORM + "/tree/main/framework", "03": PLATFORM + "/tree/main/apps/commercial-sales-app",
+        "04": PLATFORM + "/tree/main/framework/bi_factory", "05": PLATFORM + "/tree/main/power-platform/purchase-requests/app",
+        "06": PLATFORM + "/tree/main/power-platform/purchase-requests", "07": PLATFORM + "/tree/main/power-platform/sales-insights-agent",
+        "08": GH + "power-bi-ibcs-month-end-close"}
+
 def img(p, k, eager=False, base="", alt=""):
     f = f"img/{p['n']}-{k}.webp"
     w, h = Image.open(ROOT / f).size
@@ -115,12 +122,12 @@ def page(title, desc, body, path, base="", cls=""):
 <body{cls and f' class="{cls}"'}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="{base or './'}">Valber Subtil</a>
-<nav aria-label="Main"><a href="{base or './'}#projects">Projects</a><a href="{base or './'}#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
+<nav aria-label="Main"><a href="{base or './'}#projects">Projects</a><a href="{base or './'}#about">About</a><a href="https://github.com/ValberARS">GitHub</a></nav></header>
 <main id="main">
 {body}
 </main>
 <footer><p>Valber Subtil, Data Architect and Senior Power BI Architect</p>
-<p><a href="https://startbiai.com/">startbiai.com</a> <a href="https://github.com/ValberARS">GitHub</a></p></footer>
+<p><a href="https://github.com/ValberARS">GitHub</a></p></footer>
 </body>
 </html>
 """
@@ -136,7 +143,7 @@ match = [("SQL Server", "the source"), ("Power BI", "the report"), ("Fabric App"
 home = f"""<section class="hero"><div class="wrap">
 <div class="hi"><h1>Hi, I'm Valber.<br>I make sure your numbers match.</h1>
 <p class="lead">I came to data from accounting, so I don't trust a dashboard until it reconciles with the source. I design Power BI, Microsoft Fabric, Power Platform and AI solutions that all give the same answer.</p>
-<p class="cta"><a class="btn" href="#projects">See my projects</a><a class="link" href="https://startbiai.com/">Talk to me at Start BIAI</a></p></div>
+<p class="cta"><a class="btn" href="#projects">See my projects</a><a class="link" href="https://github.com/ValberARS">See the code on GitHub</a></p></div>
 <img class="me" src="assets/valber.webp" width="1000" height="1381" alt="Valber Subtil, arms crossed, wearing a black T-shirt" fetchpriority="high">
 </div></section>
 <section class="match"><div class="wrap"><h2>One sales figure, read in four places</h2>
@@ -160,7 +167,7 @@ home = f"""<section class="hero"><div class="wrap">
 (ROOT / "projects").mkdir(exist_ok=True)
 for i, p in enumerate(P):
     nx = P[(i + 1) % len(P)]
-    body = f"""<section class="phead"><div class="wrap"><p class="area">{e(p['area'])}</p><h1>{e(p['title'])}</h1><p class="lead">{e(p['lead'])}</p>{tags(p)}</div></section>
+    body = f"""<section class="phead"><div class="wrap"><p class="area">{e(p['area'])}</p><h1>{e(p['title'])}</h1><p class="lead">{e(p['lead'])}</p>{tags(p)}<p class="cta"><a class="btn" href="{CODE[p['n']]}">See the code on GitHub</a></p></div></section>
 <div class="wrap"><dl class="facts row">{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in p['facts'])}</dl>
 <div class="story"><section><h2>The problem</h2><p>{e(p['problem'])}</p></section>
 <section><h2>What I built</h2><ul>{''.join(f'<li>{e(b)}</li>' for b in p['built'])}</ul></section></div>

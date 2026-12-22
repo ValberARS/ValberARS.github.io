@@ -21,9 +21,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../">Valber Subtil</a>
-<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="https://startbiai.com/">Start BIAI</a></nav></header>
+<nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="https://github.com/ValberARS">GitHub</a></nav></header>
 <main id="main">
-<section class="phead"><div class="wrap"><p class="area">Data engineering</p><h1>Metadata-driven medallion lakehouse on Fabric</h1><p class="lead">75 tables and about 6 million rows, loaded by one generic pipeline and reconciled to the source.</p><ul class="tags"><li>Microsoft Fabric</li><li>Spark SQL</li><li>Python</li><li>SQL Server</li><li>On-premises gateway</li></ul></div></section>
+<section class="phead"><div class="wrap"><p class="area">Data engineering</p><h1>Metadata-driven medallion lakehouse on Fabric</h1><p class="lead">75 tables and about 6 million rows, loaded by one generic pipeline and reconciled to the source.</p><ul class="tags"><li>Microsoft Fabric</li><li>Spark SQL</li><li>Python</li><li>SQL Server</li><li>On-premises gateway</li></ul><p class="cta"><a class="btn" href="https://github.com/ValberARS/fabric-medallion-platform/tree/main/framework">See the code on GitHub</a></p></div></section>
 <div class="wrap"><dl class="facts row"><div><dt>75/75</dt><dd>Bronze tables equal to the source</dd></div><div><dt>0</dt><dd>orphan keys in Silver</dd></div><div><dt>123</dt><dd>metadata rows drive every load</dd></div></dl>
 <div class="story"><section><h2>The problem</h2><p>Two on-premises databases had to reach Microsoft Fabric without a hand-built pipeline per table, without write access to the source, and with proof that every layer still matches it.</p></section>
 <section><h2>What I built</h2><ul><li>One control table declares every target: source query, connection, keys, load wave and weight. A new source table is a new row, not a new pipeline.</li><li>A notebook runs each wave in parallel, heaviest tables first, and logs every load.</li><li>Silver and Gold are versioned Spark SQL files, one per entity. Gold is a Kimball star schema with stable hashed keys and unknown members.</li><li>Credential hashes and technical logs are catalogued but never loaded.</li></ul></section></div>
@@ -32,6 +32,6 @@
 <a class="next" href="power-bi-tested-against-sql.html"><span class="wrap"><span>Next project</span><strong>Power BI semantic models tested against SQL</strong></span></a>
 </main>
 <footer><p>Valber Subtil, Data Architect and Senior Power BI Architect</p>
-<p><a href="https://startbiai.com/">startbiai.com</a> <a href="https://github.com/ValberARS">GitHub</a></p></footer>
+<p><a href="https://github.com/ValberARS">GitHub</a></p></footer>
 </body>
 </html>
